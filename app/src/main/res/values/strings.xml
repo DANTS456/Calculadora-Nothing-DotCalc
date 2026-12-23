@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">DotCalc</string>
+    <string name="widget_calc_name">Calculadora Dot</string>
+    <string name="widget_calc_description">Calculadora interactiva estilo Nothing OS 5 para la pantalla de inicio</string>
+    <string name="widget_currency_name">Divisas en Vivo</string>
+    <string name="widget_currency_description">Tipo de cambio automático y accesos rápidos a herramientas</string>
+    <string name="widget_quick_name">Despliegue Rápido</string>
+    <string name="widget_quick_description">Carrusel lateral interactivo para abrir cualquiera de tus calculadoras al instante</string>
+    <string name="widget_units_name">Conversor SI / Inglés</string>
+    <string name="widget_units_description">Convierte longitud, masa, volumen, temperatura y velocidad desde inicio</string>
+    <string name="widget_mini_name">Propina Rápida 2×2</string>
+    <string name="widget_mini_description">Widget compacto 2×2 para calcular propinas al instante con estilo Nothing OS</string>
+</resources>

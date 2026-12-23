@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nt_black">#FF000000</color>
+    <color name="nt_surface_dark">#FF0D0D0D</color>
+    <color name="nt_card_dark">#FF161618</color>
+    <color name="nt_key_dark">#FF1F1F22</color>
+    <color name="nt_key_func">#FF2A2A2E</color>
+    <color name="nt_border_dark">#FF333338</color>
+    <color name="nt_white">#FFFFFFFF</color>
+    <color name="nt_off_white">#FFF4F4F0</color>
+    <color name="nt_muted">#FF9A9AA0</color>
+    <color name="nt_red">#FFD71921</color>
+    <color name="nt_red_pressed">#FFB5141B</color>
+</resources>

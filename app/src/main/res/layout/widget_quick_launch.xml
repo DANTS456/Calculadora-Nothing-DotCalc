@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_quick_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_dark"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Previous slide (left) -->
+        <TextView
+            android:id="@+id/wquick_prev"
+            android:layout_width="42dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_btn_func"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="@color/nt_white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- Center animated ViewFlipper carousel -->
+        <ViewFlipper
+            android:id="@+id/wquick_flipper"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            android:inAnimation="@android:anim/slide_in_left"
+            android:outAnimation="@android:anim/slide_out_right">
+
+            <!-- 0: Calculadora -->
+            <LinearLayout
+                android:id="@+id/wslide_calc"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/widget_display_bg"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:text="● CALCULADORA"
+                    android:textColor="@color/nt_white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Estándar y operaciones rápidas"
+                    android:textColor="@color/nt_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- 1: Divisas -->
+            <LinearLayout
+                android:id="@+id/wslide_div"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/widget_display_bg"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:text="● DIVISAS EN VIVO"
+                    android:textColor="@color/nt_white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Conversor automático de monedas"
+                    android:textColor="@color/nt_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- 3: Medidas -->
+            <LinearLayout
+                android:id="@+id/wslide_units"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/widget_display_bg"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:text="● MEDIDAS SI / ENG"
+                    android:textColor="@color/nt_white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Elige entre todas las unidades ▾"
+                    android:textColor="@color/nt_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- 4: Propinas -->
+            <LinearLayout
+                android:id="@+id/wslide_tip"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/widget_display_bg"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:text="● PROPINAS"
+                    android:textColor="@color/nt_white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Divide la cuenta por persona"
+                    android:textColor="@color/nt_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- 5: Descuentos -->
+            <LinearLayout
+                android:id="@+id/wslide_desc"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/widget_display_bg"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:text="● DESCUENTOS"
+                    android:textColor="@color/nt_white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Doble rebaja, ahorro e IVA"
+                    android:textColor="@color/nt_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- 6: Medias -->
+            <LinearLayout
+                android:id="@+id/wslide_stats"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/widget_display_bg"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:text="● MEDIAS / STATS"
+                    android:textColor="@color/nt_white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Media, mediana, moda y σ"
+                    android:textColor="@color/nt_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- 7: IMC -->
+            <LinearLayout
+                android:id="@+id/wslide_imc"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/widget_display_bg"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:text="● IMC / SALUD"
+                    android:textColor="@color/nt_white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="Índice de masa corporal OMS"
+                    android:textColor="@color/nt_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </ViewFlipper>
+
+        <!-- Next slide (right) -->
+        <TextView
+            android:id="@+id/wquick_next"
+            android:layout_width="42dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_btn_red"
+            android:gravity="center"
+            android:text="›"
+            android:textColor="@color/nt_white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Dot-matrix pagination indicator -->
+    <TextView
+        android:id="@+id/wquick_dots"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:letterSpacing="0.25"
+        android:paddingTop="4dp"
+        android:text="● ○ ○ ○ ○ ○ ○"
+        android:textColor="@color/nt_muted"
+        android:textSize="9sp" />
+</LinearLayout>

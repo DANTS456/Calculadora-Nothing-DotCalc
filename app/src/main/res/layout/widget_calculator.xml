@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_calc_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_dark"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/widget_red_dot"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/widget_calc_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.12"
+            android:text="DOTCALC"
+            android:textColor="@color/nt_muted"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_calc_open_app"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_btn_func"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
+            android:text="ABRIR ↗"
+            android:textColor="@color/nt_white"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Display -->
+    <LinearLayout
+        android:id="@+id/widget_calc_display_box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/widget_display_bg"
+        android:gravity="end"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp">
+
+        <TextView
+            android:id="@+id/widget_calc_expr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="start"
+            android:fontFamily="sans-serif-light"
+            android:gravity="end"
+            android:singleLine="true"
+            android:text="0"
+            android:textColor="@color/nt_white"
+            android:textSize="26sp" />
+
+        <TextView
+            android:id="@+id/widget_calc_preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="end"
+            android:singleLine="true"
+            android:text=""
+            android:textColor="@color/nt_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Row 1: C  ⌫  ÷  × -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="5dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wbtn_clear"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_func"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:text="AC"
+            android:textColor="@color/nt_red"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wbtn_back"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_func"
+            android:gravity="center"
+            android:text="⌫"
+            android:textColor="@color/nt_white"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/wbtn_div"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_op"
+            android:gravity="center"
+            android:text="÷"
+            android:textColor="@color/nt_black"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wbtn_mul"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_op"
+            android:gravity="center"
+            android:text="×"
+            android:textColor="@color/nt_black"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Row 2: 7 8 9 - -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="5dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wbtn_7"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="7"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_8"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="8"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_9"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="9"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_sub"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_op"
+            android:gravity="center"
+            android:text="−"
+            android:textColor="@color/nt_black"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Row 3: 4 5 6 + -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="5dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wbtn_4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="4"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_5"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="5"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_6"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="6"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_add"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_op"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="@color/nt_black"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Row 4: 1 2 3 0 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="5dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wbtn_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="1"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="2"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="3"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/wbtn_0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="0"
+            android:textColor="@color/nt_white"
+            android:textSize="17sp" />
+    </LinearLayout>
+
+    <!-- Row 5: .  %  = (wide red) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wbtn_dot"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_num"
+            android:gravity="center"
+            android:text="."
+            android:textColor="@color/nt_white"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/wbtn_pct"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_func"
+            android:gravity="center"
+            android:text="%"
+            android:textColor="@color/nt_white"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/wbtn_eq"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:background="@drawable/widget_btn_red"
+            android:gravity="center"
+            android:text="="
+            android:textColor="@color/nt_white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

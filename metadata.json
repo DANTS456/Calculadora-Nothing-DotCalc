@@ -1,0 +1,6 @@
+{
+  "name": "DotCalc",
+  "description": "Calculadora científica y suite de utilidades con estética Nothing OS 5, divisas en vivo y widgets interactivos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
