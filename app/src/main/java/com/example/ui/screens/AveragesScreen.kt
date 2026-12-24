@@ -124,7 +124,7 @@ fun AveragesScreen(
                 onClick = onAddNumbers,
                 shape = CircleShape,
                 color = MaterialTheme.nothing.signalRed,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.nothing.keyEqualsText,
                 modifier = Modifier
                     .size(52.dp)
                     .testTag("stats_add_button")

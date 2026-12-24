@@ -18,6 +18,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -96,7 +97,24 @@ private val LightNothingExtras = NothingExtras(
     blue = NtBlue
 )
 
+private fun contrastingForeground(background: Color, preferred: Color): Color {
+    val bgLum = background.luminance()
+    val prefLum = preferred.luminance()
+    val ratio = (maxOf(bgLum, prefLum) + 0.05f) / (minOf(bgLum, prefLum) + 0.05f)
+    return if (ratio >= 4.2f) {
+        preferred
+    } else if (bgLum > 0.45f) {
+        Color(0xFF0D0D0F)
+    } else {
+        Color.White
+    }
+}
+
 private fun systemNothingExtras(scheme: ColorScheme, isDark: Boolean): NothingExtras {
+    val eqBg = scheme.primary
+    val eqFg = contrastingForeground(eqBg, scheme.onPrimary)
+    val opBg = scheme.onSurface
+    val opFg = contrastingForeground(opBg, scheme.surface)
     return NothingExtras(
         isDark = isDark,
         cardSurface = if (isDark) scheme.surfaceContainerLow else scheme.surfaceContainerLowest,
@@ -106,13 +124,13 @@ private fun systemNothingExtras(scheme: ColorScheme, isDark: Boolean): NothingEx
         keyNumberText = scheme.onSurface,
         keyFunction = if (isDark) scheme.surfaceContainerHighest else scheme.surfaceContainerHigh,
         keyFunctionText = scheme.onSurface,
-        keyOperator = scheme.onSurface,
-        keyOperatorText = scheme.surface,
-        keyEquals = scheme.primary,
-        keyEqualsText = scheme.onPrimary,
+        keyOperator = opBg,
+        keyOperatorText = opFg,
+        keyEquals = eqBg,
+        keyEqualsText = eqFg,
         dotGrid = scheme.outlineVariant.copy(alpha = if (isDark) 0.45f else 0.55f),
         mutedText = scheme.onSurfaceVariant,
-        signalRed = scheme.primary,
+        signalRed = eqBg,
         signalRedSoft = scheme.primaryContainer,
         liveGreen = NtLiveGreen,
         amber = NtAmber,

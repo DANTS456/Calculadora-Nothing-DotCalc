@@ -46,6 +46,39 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".CurrencyWidgetConfigActivity"
+            android:exported="true"
+            android:label="@string/widget_currency_config_title"
+            android:theme="@style/Theme.MyApplication"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BmiWidgetConfigActivity"
+            android:exported="true"
+            android:label="@string/widget_bmi_config_title"
+            android:theme="@style/Theme.MyApplication"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MiniTipWidgetConfigActivity"
+            android:exported="true"
+            android:label="@string/widget_tip_config_title"
+            android:theme="@style/Theme.MyApplication"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <receiver
             android:name=".widget.CalculatorWidgetProvider"
             android:exported="false"
@@ -67,6 +100,9 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.aistudio.dotcalc.ACTION_CURRENCY_REFRESH" />
                 <action android:name="com.aistudio.dotcalc.ACTION_CURRENCY_SWAP" />
+                <action android:name="com.aistudio.dotcalc.ACTION_CURRENCY_PREV" />
+                <action android:name="com.aistudio.dotcalc.ACTION_CURRENCY_NEXT" />
+                <action android:name="com.aistudio.dotcalc.ACTION_CURRENCY_SELECT" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -88,19 +124,15 @@
         </receiver>
 
         <receiver
-            android:name=".widget.UnitConverterWidgetProvider"
+            android:name=".widget.BmiWidgetProvider"
             android:exported="false"
-            android:label="@string/widget_units_name">
+            android:label="@string/widget_bmi_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.aistudio.dotcalc.ACTION_UNIT_NEXT_CAT" />
-                <action android:name="com.aistudio.dotcalc.ACTION_UNIT_SWAP" />
-                <action android:name="com.aistudio.dotcalc.ACTION_UNIT_DELTA" />
-                <action android:name="com.aistudio.dotcalc.ACTION_UNIT_RESET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_units_info" />
+                android:resource="@xml/widget_bmi_info" />
         </receiver>
 
         <receiver

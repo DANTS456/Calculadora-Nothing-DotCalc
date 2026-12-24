@@ -191,9 +191,9 @@ fun TipScreen(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    listOf(10, 12, 15, 18, 20).forEach { pct ->
+                    listOf(5, 10, 12, 15, 18, 20).forEach { pct ->
                         val selected = state.tipPercent.toInt() == pct
                         Surface(
                             onClick = { onTipPercentChange(pct.toFloat()) },
@@ -209,8 +209,9 @@ fun TipScreen(
                                 Text(
                                     text = "$pct%",
                                     fontFamily = MonoFontFamily,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
                                 )
                             }
                         }
@@ -313,7 +314,7 @@ fun TipScreen(
                         checked = state.roundUp,
                         onCheckedChange = { onToggleRoundUp() },
                         colors = SwitchDefaults.colors(
-                            checkedThumbColor = Color.White,
+                            checkedThumbColor = MaterialTheme.nothing.keyEqualsText,
                             checkedTrackColor = MaterialTheme.nothing.signalRed
                         )
                     )

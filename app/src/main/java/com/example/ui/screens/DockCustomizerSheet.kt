@@ -133,7 +133,7 @@ fun DockCustomizerSheet(
                                 Icon(
                                     imageVector = tool.icon(),
                                     contentDescription = tool.titleEs,
-                                    tint = if (isAssignedHere) Color.White else MaterialTheme.colorScheme.onSurface,
+                                    tint = if (isAssignedHere) MaterialTheme.nothing.keyEqualsText else MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 14+ / Nothing OS 5 Light Dynamic System Theme & Style -->
+    <color name="widget_bg">@android:color/system_surface_container_low_light</color>
+    <color name="widget_display">@android:color/system_surface_container_lowest_light</color>
+    <color name="widget_key_num">@android:color/system_surface_container_lowest_light</color>
+    <color name="widget_key_func">@android:color/system_surface_container_high_light</color>
+    <color name="widget_key_op">@android:color/system_on_surface_light</color>
+    <color name="widget_border">@android:color/system_outline_variant_light</color>
+    <color name="widget_text_primary">@android:color/system_on_surface_light</color>
+    <color name="widget_text_muted">@android:color/system_on_surface_variant_light</color>
+    <color name="widget_text_on_op">@android:color/system_surface_light</color>
+    <color name="widget_accent">@android:color/system_primary_light</color>
+    <color name="widget_text_on_accent">@android:color/system_on_primary_light</color>
+</resources>

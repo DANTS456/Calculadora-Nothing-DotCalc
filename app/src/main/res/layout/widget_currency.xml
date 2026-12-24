@@ -7,31 +7,98 @@
     android:orientation="vertical"
     android:padding="12dp">
 
+    <!-- Top header row: animated dot+pair on the left, STATIC swap/refresh on the right -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="8dp"
-            android:layout_height="8dp"
-            android:background="@drawable/widget_red_dot"
-            android:text="" />
-
-        <TextView
-            android:id="@+id/widget_curr_pair"
+        <ViewFlipper
+            android:id="@+id/wcurr_flip_pair"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:fontFamily="monospace"
-            android:letterSpacing="0.08"
-            android:text="USD → MXN"
-            android:textColor="@color/widget_text_muted"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:autoStart="true"
+            android:flipInterval="6000"
+            android:inAnimation="@android:anim/slide_in_left"
+            android:outAnimation="@android:anim/slide_out_right">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/widget_red_dot"
+                    android:text="" />
+                <TextView
+                    android:id="@+id/wcurr_s0_pair"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:maxLines="1"
+                    android:text="USD → MXN"
+                    android:textColor="@color/widget_text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/widget_red_dot"
+                    android:text="" />
+                <TextView
+                    android:id="@+id/wcurr_s1_pair"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:maxLines="1"
+                    android:text="USD → EUR"
+                    android:textColor="@color/widget_text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/widget_red_dot"
+                    android:text="" />
+                <TextView
+                    android:id="@+id/wcurr_s2_pair"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.08"
+                    android:maxLines="1"
+                    android:text="USD → GBP"
+                    android:textColor="@color/widget_text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </ViewFlipper>
+
+        <!-- STATIC controls -->
         <TextView
             android:id="@+id/widget_curr_swap"
             android:layout_width="wrap_content"
@@ -60,6 +127,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Middle area: animated rate + animated index beside STATIC status text -->
     <LinearLayout
         android:id="@+id/widget_curr_main_tap"
         android:layout_width="match_parent"
@@ -69,87 +137,310 @@
         android:orientation="vertical"
         android:paddingVertical="4dp">
 
-        <TextView
-            android:id="@+id/widget_curr_rate"
+        <ViewFlipper
+            android:id="@+id/wcurr_flip_rate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:fontFamily="monospace"
-            android:singleLine="true"
-            android:text="Toca ↻ para actualizar"
-            android:textColor="@color/widget_text_primary"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:autoStart="true"
+            android:flipInterval="6000"
+            android:inAnimation="@android:anim/slide_in_left"
+            android:outAnimation="@android:anim/slide_out_right">
 
-        <TextView
-            android:id="@+id/widget_curr_time"
+            <TextView
+                android:id="@+id/wcurr_s0_rate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoSizeMaxTextSize="22sp"
+                android:autoSizeMinTextSize="13sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:text="Toca ↻ para cargar"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/wcurr_s1_rate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoSizeMaxTextSize="22sp"
+                android:autoSizeMinTextSize="13sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:text="Toca ↻ para cargar"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/wcurr_s2_rate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autoSizeMaxTextSize="22sp"
+                android:autoSizeMinTextSize="13sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:text="Toca ↻ para cargar"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </ViewFlipper>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="monospace"
-            android:text="DIVISAS EN VIVO"
-            android:textColor="@color/widget_text_muted"
-            android:textSize="10sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ViewFlipper
+                android:id="@+id/wcurr_flip_index"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:autoStart="true"
+                android:flipInterval="6000"
+                android:inAnimation="@android:anim/slide_in_left"
+                android:outAnimation="@android:anim/slide_out_right">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="1/3"
+                    android:textColor="@color/widget_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="2/3"
+                    android:textColor="@color/widget_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="3/3"
+                    android:textColor="@color/widget_text_muted"
+                    android:textSize="10sp" />
+            </ViewFlipper>
+
+            <!-- STATIC suffix -->
+            <TextView
+                android:id="@+id/widget_curr_time_suffix"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:text=" · AUTO 6s"
+                android:textColor="@color/widget_text_muted"
+                android:textSize="10sp" />
+        </LinearLayout>
     </LinearLayout>
 
-    <!-- Quick Launch Pills -->
+    <!-- Bottom row: STATIC ‹ and › arrows flanking animated 3-currency chips -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="34dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
+        <!-- STATIC left arrow -->
         <TextView
-            android:id="@+id/wquick_calc"
-            android:layout_width="0dp"
+            android:id="@+id/wcurr_prev"
+            android:layout_width="30dp"
             android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_btn_num"
-            android:fontFamily="monospace"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/widget_btn_func"
             android:gravity="center"
-            android:text="CALC"
+            android:text="‹"
             android:textColor="@color/widget_text_primary"
-            android:textSize="10sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/wquick_sci"
+        <ViewFlipper
+            android:id="@+id/wcurr_flip_chips"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
+            android:layout_marginEnd="5dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_btn_num"
-            android:fontFamily="monospace"
-            android:gravity="center"
-            android:text="SCI"
-            android:textColor="@color/widget_text_primary"
-            android:textSize="10sp"
-            android:textStyle="bold" />
+            android:autoStart="true"
+            android:flipInterval="6000"
+            android:inAnimation="@android:anim/slide_in_left"
+            android:outAnimation="@android:anim/slide_out_right">
 
-        <TextView
-            android:id="@+id/wquick_div"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_btn_op"
-            android:fontFamily="monospace"
-            android:gravity="center"
-            android:text="DIV"
-            android:textColor="@color/widget_text_on_op"
-            android:textSize="10sp"
-            android:textStyle="bold" />
+            <!-- Chip state 0 active -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/wcurr_s0_c0"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_red"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="MXN"
+                    android:textColor="@color/widget_text_on_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wcurr_s0_c1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_num"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="EUR"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wcurr_s0_c2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_num"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="GBP"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
+            <!-- Chip state 1 active -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/wcurr_s1_c0"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_num"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="MXN"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wcurr_s1_c1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_red"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="EUR"
+                    android:textColor="@color/widget_text_on_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wcurr_s1_c2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_num"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="GBP"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Chip state 2 active -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/wcurr_s2_c0"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_num"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="MXN"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wcurr_s2_c1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_num"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="EUR"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wcurr_s2_c2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/widget_btn_red"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="GBP"
+                    android:textColor="@color/widget_text_on_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </ViewFlipper>
+
+        <!-- STATIC right arrow -->
         <TextView
-            android:id="@+id/wquick_imc"
-            android:layout_width="0dp"
+            android:id="@+id/wcurr_next"
+            android:layout_width="30dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/widget_btn_num"
-            android:fontFamily="monospace"
+            android:background="@drawable/widget_btn_func"
             android:gravity="center"
-            android:text="IMC"
+            android:text="›"
             android:textColor="@color/widget_text_primary"
-            android:textSize="10sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

@@ -292,7 +292,7 @@ private fun MiniCurrencyPopup() {
                 },
                 shape = CircleShape,
                 color = MaterialTheme.nothing.signalRed,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.nothing.keyEqualsText,
                 modifier = Modifier.size(48.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -459,7 +459,7 @@ private fun MiniUnitsPopup() {
                 },
                 shape = CircleShape,
                 color = MaterialTheme.nothing.signalRed,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.nothing.keyEqualsText,
                 modifier = Modifier.size(48.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -751,18 +751,18 @@ private fun MiniTipPopup() {
             colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = MaterialTheme.nothing.signalRed, unfocusedBorderColor = MaterialTheme.nothing.cardBorder),
             modifier = Modifier.fillMaxWidth()
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(10, 15, 18, 20).forEach { p ->
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            listOf(5, 10, 15, 18, 20).forEach { p ->
                 val active = pct == p
                 Surface(
                     onClick = { pct = p },
                     shape = CircleShape,
                     color = if (active) MaterialTheme.nothing.signalRed else MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = if (active) Color.White else MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f).height(44.dp)
+                    contentColor = if (active) MaterialTheme.nothing.keyEqualsText else MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f).height(48.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text("$p%", fontFamily = MonoFontFamily, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text("$p%", fontFamily = MonoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                 }
             }
@@ -1049,7 +1049,7 @@ private fun MiniCalcPopup(isScientific: Boolean) {
                                 else -> MaterialTheme.nothing.keyNumber
                             },
                             contentColor = when {
-                                isEq -> Color.White
+                                isEq -> MaterialTheme.nothing.keyEqualsText
                                 isClear -> MaterialTheme.nothing.signalRed
                                 isOp -> MaterialTheme.nothing.keyOperatorText
                                 else -> MaterialTheme.colorScheme.onSurface

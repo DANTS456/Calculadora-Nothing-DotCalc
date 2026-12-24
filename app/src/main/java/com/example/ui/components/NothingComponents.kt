@@ -195,7 +195,7 @@ fun NothingKeyButton(
                 interactionSource = interactionSource,
                 indication = ripple(
                     bounded = true,
-                    color = if (isAccent) Color.White else contentColor
+                    color = contentColor
                 ),
                 role = Role.Button
             ) {

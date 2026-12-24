@@ -48,11 +48,11 @@ import com.example.ui.components.NothingCard
 import com.example.ui.theme.DotMatrixFontFamily
 import com.example.ui.theme.MonoFontFamily
 import com.example.ui.theme.nothing
+import com.example.widget.BmiWidgetProvider
 import com.example.widget.CalculatorWidgetProvider
 import com.example.widget.CurrencyWidgetProvider
 import com.example.widget.MiniTipWidgetProvider
 import com.example.widget.QuickLaunchWidgetProvider
-import com.example.widget.UnitConverterWidgetProvider
 
 private data class QuickSlidePreview(
     val title: String,
@@ -188,7 +188,7 @@ fun WidgetsSheet(
                                     .background(MaterialTheme.nothing.signalRed),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text("›", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                                Text("›", color = MaterialTheme.nothing.keyEqualsText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                             }
                         }
 
@@ -218,7 +218,7 @@ fun WidgetsSheet(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Desliza o pulsa ‹ › para elegir entre 7 opciones. Se adapta al tema de tu sistema; mantén pulsado el widget → Ajustes para arrastrar y reorganizar.",
+                            text = "Desliza o pulsa ‹ › para elegir entre 7 opciones. Los títulos se adaptan automáticamente al reducir el tamaño y sigue el tema y estilo del sistema.",
                             fontSize = 12.sp,
                             color = MaterialTheme.nothing.mutedText
                         )
@@ -239,7 +239,7 @@ fun WidgetsSheet(
                 }
             }
 
-            // Widget 2: Conversor SI / Inglés 4x2
+            // Widget 2: IMC en Colores 2x2
             NothingCard(
                 modifier = Modifier.fillMaxWidth(),
                 cornerRadius = 24.dp,
@@ -252,48 +252,74 @@ fun WidgetsSheet(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        DotBadge(text = "4 × 2 · SI / INGLÉS", dotColor = MaterialTheme.nothing.amber)
-                        Text("MEDIDAS", fontFamily = MonoFontFamily, fontSize = 10.sp, color = MaterialTheme.nothing.mutedText)
+                        DotBadge(text = "2 × 2 · IMC", dotColor = MaterialTheme.nothing.liveGreen)
+                        Text("SALUD", fontFamily = MonoFontFamily, fontSize = 10.sp, color = MaterialTheme.nothing.mutedText)
                     }
 
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(Color.Black)
-                            .border(1.dp, MaterialTheme.nothing.cardBorder, RoundedCornerShape(18.dp))
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                        Column(
+                            modifier = Modifier
+                                .size(116.dp)
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(Color.Black)
+                                .border(1.dp, MaterialTheme.nothing.cardBorder, RoundedCornerShape(18.dp))
+                                .padding(10.dp),
+                            verticalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Text("LONGITUD ↻", fontFamily = MonoFontFamily, fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.Bold)
-                            Text("SI ⇄ ENG", fontFamily = MonoFontFamily, fontSize = 10.sp, color = Color(0xFF9A9AA0))
-                        }
-                        Text("1 m = 3.2808 ft", fontFamily = DotMatrixFontFamily, fontSize = 18.sp, color = Color.White)
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            listOf("−1", "+1", "+10", "1").forEach { lbl ->
-                                MiniKey(lbl, lbl == "+10", lbl == "1", Modifier.weight(1f))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text("IMC", fontFamily = MonoFontFamily, fontSize = 9.sp, color = Color(0xFF9A9AA0))
+                                Text(
+                                    "EDIT",
+                                    fontFamily = MonoFontFamily,
+                                    fontSize = 8.sp,
+                                    color = Color.White,
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(Color(0xFF28282E))
+                                        .padding(horizontal = 5.dp, vertical = 1.dp)
+                                )
+                            }
+                            Column {
+                                Text("23.7", fontFamily = DotMatrixFontFamily, fontSize = 24.sp, color = Color(0xFF2EC27E))
+                                Text("● NORMAL", fontFamily = MonoFontFamily, fontSize = 9.sp, color = Color(0xFF2EC27E))
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color(0xFF1A1A1E))
+                                    .padding(vertical = 3.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("70 kg · 172 cm", fontFamily = MonoFontFamily, fontSize = 8.sp, color = Color(0xFF9A9AA0))
                             }
                         }
-                    }
 
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Conversor SI / Inglés", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
-                        Text("Cambia categoría, invierte el sistema y ajusta el valor sin abrir la app.", fontSize = 12.sp, color = MaterialTheme.nothing.mutedText)
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text("IMC en Colores", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
+                            Text("Resultado codificado por color según la OMS. Toca el widget o mantén pulsado → Ajustes para cambiar peso y estatura.", fontSize = 12.sp, color = MaterialTheme.nothing.mutedText)
+                        }
                     }
 
                     PinWidgetButton(
-                        label = "AÑADIR CONVERSOR",
+                        label = "AÑADIR WIDGET IMC",
                         accent = false,
-                        testTag = "pin_units_widget_button"
+                        testTag = "pin_bmi_widget_button"
                     ) {
                         requestPinWidget(
                             context = context,
-                            providerClass = UnitConverterWidgetProvider::class.java,
-                            label = "Conversor SI / Inglés",
+                            providerClass = BmiWidgetProvider::class.java,
+                            label = "IMC en Colores",
                             onNotify = onNotify
                         )
                     }
@@ -340,7 +366,7 @@ fun WidgetsSheet(
                                     "15%",
                                     fontFamily = MonoFontFamily,
                                     fontSize = 8.sp,
-                                    color = Color.White,
+                                    color = MaterialTheme.nothing.keyEqualsText,
                                     modifier = Modifier
                                         .clip(CircleShape)
                                         .background(MaterialTheme.nothing.signalRed)
@@ -362,7 +388,7 @@ fun WidgetsSheet(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text("Propina Rápida 2×2", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
-                            Text("Ideal junto a tus iconos Nothing OS: ajusta cuenta y porcentaje en segundos.", fontSize = 12.sp, color = MaterialTheme.nothing.mutedText)
+                            Text("Incluye opción 5% a 25%. Toca el total para escribir cualquier importe de la cuenta.", fontSize = 12.sp, color = MaterialTheme.nothing.mutedText)
                         }
                     }
 
@@ -480,7 +506,7 @@ fun WidgetsSheet(
                             Text(
                                 "↻",
                                 fontSize = 11.sp,
-                                color = Color.White,
+                                color = MaterialTheme.nothing.keyEqualsText,
                                 modifier = Modifier
                                     .clip(CircleShape)
                                     .background(MaterialTheme.nothing.signalRed)
@@ -489,13 +515,17 @@ fun WidgetsSheet(
                         }
                         Text("1 USD = 20.15 MXN", fontFamily = DotMatrixFontFamily, fontSize = 19.sp, color = Color.White)
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            listOf("CALC", "SCI", "DIV", "IMC").forEach { tag -> MiniKey(tag, tag == "DIV", false, Modifier.weight(1f)) }
+                            MiniKey("‹", false, false, Modifier.width(26.dp))
+                            MiniKey("MXN", false, true, Modifier.weight(1f))
+                            MiniKey("EUR", false, false, Modifier.weight(1f))
+                            MiniKey("GBP", false, false, Modifier.weight(1f))
+                            MiniKey("›", false, false, Modifier.width(26.dp))
                         }
                     }
 
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Divisas y Accesos Rápidos", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
-                        Text("Tipo de cambio automático con botones de invertir, actualizar y accesos directos.", fontSize = 12.sp, color = MaterialTheme.nothing.mutedText)
+                        Text("Carrusel de Divisas", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
+                        Text("Muestra tus 3 divisas favoritas rotando automáticamente en el intervalo que elijas en Ajustes (4s–60s).", fontSize = 12.sp, color = MaterialTheme.nothing.mutedText)
                     }
 
                     PinWidgetButton(
@@ -528,7 +558,7 @@ private fun PinWidgetButton(
         shape = CircleShape,
         colors = ButtonDefaults.buttonColors(
             containerColor = if (accent) MaterialTheme.nothing.signalRed else MaterialTheme.colorScheme.onSurface,
-            contentColor = if (accent) Color.White else MaterialTheme.colorScheme.background
+            contentColor = if (accent) MaterialTheme.nothing.keyEqualsText else MaterialTheme.colorScheme.background
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -552,7 +582,11 @@ private fun MiniKey(label: String, isLight: Boolean, isRed: Boolean, modifier: M
         isLight -> Color(0xFFEDEDEA)
         else -> Color(0xFF1F1F22)
     }
-    val fg = if (isLight) Color.Black else Color.White
+    val fg = when {
+        isRed -> MaterialTheme.nothing.keyEqualsText
+        isLight -> Color.Black
+        else -> Color.White
+    }
     Box(
         modifier = modifier
             .height(26.dp)

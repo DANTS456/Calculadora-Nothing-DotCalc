@@ -288,7 +288,7 @@ fun HistoryBottomSheet(
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.nothing.signalRed,
-                        contentColor = Color.White
+                        contentColor = MaterialTheme.nothing.keyEqualsText
                     ),
                     shape = CircleShape
                 ) {

@@ -202,7 +202,7 @@ fun CurrencyScreen(
                             fontFamily = MonoFontFamily,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White,
+                            color = MaterialTheme.nothing.keyEqualsText,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                         )
                     }
@@ -342,7 +342,7 @@ fun CurrencyScreen(
                 },
                 shape = CircleShape,
                 color = MaterialTheme.nothing.signalRed,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.nothing.keyEqualsText,
                 modifier = Modifier
                     .align(Alignment.Center)
                     .size(48.dp)

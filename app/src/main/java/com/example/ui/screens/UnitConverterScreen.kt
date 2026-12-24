@@ -354,7 +354,7 @@ fun UnitConverterScreen(
                 },
                 shape = CircleShape,
                 color = MaterialTheme.nothing.signalRed,
-                contentColor = Color.White,
+                contentColor = MaterialTheme.nothing.keyEqualsText,
                 modifier = Modifier
                     .align(Alignment.Center)
                     .size(48.dp)

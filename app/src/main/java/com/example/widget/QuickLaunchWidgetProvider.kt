@@ -5,6 +5,9 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import com.example.QuickToolActivity
@@ -20,6 +23,16 @@ class QuickLaunchWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         appWidgetIds.forEach { id -> updateWidget(context, appWidgetManager, id) }
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle
+    ) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+        updateWidget(context, appWidgetManager, appWidgetId)
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -138,13 +151,19 @@ class QuickLaunchWidgetProvider : AppWidgetProvider() {
             val index = prefs.getInt("idx_$widgetId", 0).coerceIn(0, count - 1)
             val views = RemoteViews(context.packageName, R.layout.widget_quick_launch)
 
-            val whiteColor = ContextCompat.getColor(context, R.color.widget_text_primary)
-            val redColor = ContextCompat.getColor(context, R.color.widget_accent)
+            val minHeightDp = manager.getAppWidgetOptions(widgetId)
+                ?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 68) ?: 68
+            views.setViewVisibility(R.id.wquick_dots, if (minHeightDp in 1..61) View.GONE else View.VISIBLE)
 
             options.forEachIndexed { pos, opt ->
                 if (pos >= slideViewIds.size) return@forEachIndexed
                 views.setTextViewText(slideTitleIds[pos], "● ${opt.title}")
-                views.setTextColor(slideTitleIds[pos], if (opt.isAccent) redColor else whiteColor)
+                val colorRes = if (opt.isAccent) R.color.widget_accent else R.color.widget_text_primary
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    views.setColor(slideTitleIds[pos], "setTextColor", colorRes)
+                } else {
+                    views.setTextColor(slideTitleIds[pos], ContextCompat.getColor(context, colorRes))
+                }
 
                 val open = Intent(context, QuickToolActivity::class.java).apply {
                     putExtra("extra_destination", opt.route)
