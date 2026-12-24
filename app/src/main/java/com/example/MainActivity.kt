@@ -149,9 +149,9 @@ class MainActivity : ComponentActivity() {
                                 onOpenWidgets = { viewModel.openWidgetsSheet() },
                                 onCycleTheme = {
                                     val next = when (prefs.themeMode) {
-                                        ThemeMode.DARK -> ThemeMode.LIGHT
-                                        ThemeMode.LIGHT -> ThemeMode.SYSTEM
-                                        ThemeMode.SYSTEM -> ThemeMode.DARK
+                                        ThemeMode.LIGHT -> ThemeMode.DARK
+                                        ThemeMode.DARK -> ThemeMode.SYSTEM
+                                        ThemeMode.SYSTEM -> ThemeMode.LIGHT
                                     }
                                     viewModel.setThemeMode(next)
                                 }

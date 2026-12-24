@@ -1,11 +1,15 @@
 package com.example.ui.theme
 
 import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -14,13 +18,14 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 
 enum class ThemeMode(val labelEs: String) {
-    DARK("Oscuro"),
     LIGHT("Claro"),
+    DARK("Oscuro"),
     SYSTEM("Sistema")
 }
 
@@ -91,6 +96,30 @@ private val LightNothingExtras = NothingExtras(
     blue = NtBlue
 )
 
+private fun systemNothingExtras(scheme: ColorScheme, isDark: Boolean): NothingExtras {
+    return NothingExtras(
+        isDark = isDark,
+        cardSurface = if (isDark) scheme.surfaceContainerLow else scheme.surfaceContainerLowest,
+        cardBorder = scheme.outlineVariant,
+        cardBorderStrong = scheme.outline.copy(alpha = 0.72f),
+        keyNumber = if (isDark) scheme.surfaceContainerHigh else scheme.surfaceContainerLowest,
+        keyNumberText = scheme.onSurface,
+        keyFunction = if (isDark) scheme.surfaceContainerHighest else scheme.surfaceContainerHigh,
+        keyFunctionText = scheme.onSurface,
+        keyOperator = scheme.onSurface,
+        keyOperatorText = scheme.surface,
+        keyEquals = scheme.primary,
+        keyEqualsText = scheme.onPrimary,
+        dotGrid = scheme.outlineVariant.copy(alpha = if (isDark) 0.45f else 0.55f),
+        mutedText = scheme.onSurfaceVariant,
+        signalRed = scheme.primary,
+        signalRedSoft = scheme.primaryContainer,
+        liveGreen = NtLiveGreen,
+        amber = NtAmber,
+        blue = NtBlue
+    )
+}
+
 val LocalNothingExtras = staticCompositionLocalOf { DarkNothingExtras }
 
 val MaterialTheme.nothing: NothingExtras
@@ -149,7 +178,7 @@ private val DotCalcShapes = Shapes(
 
 @Composable
 fun DotCalcTheme(
-    themeMode: ThemeMode = ThemeMode.DARK,
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit
 ) {
     val systemDark = isSystemInDarkTheme()
@@ -159,8 +188,21 @@ fun DotCalcTheme(
         ThemeMode.SYSTEM -> systemDark
     }
 
-    val colorScheme = if (useDark) DarkColorScheme else LightColorScheme
-    val extras = if (useDark) DarkNothingExtras else LightNothingExtras
+    val context = LocalContext.current
+    val useSystemStyle = themeMode == ThemeMode.SYSTEM && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+    val colorScheme = when {
+        useSystemStyle && useDark -> dynamicDarkColorScheme(context)
+        useSystemStyle -> dynamicLightColorScheme(context)
+        useDark -> DarkColorScheme
+        else -> LightColorScheme
+    }
+
+    val extras = when {
+        useSystemStyle -> systemNothingExtras(colorScheme, useDark)
+        useDark -> DarkNothingExtras
+        else -> LightNothingExtras
+    }
 
     val view = LocalView.current
     if (!view.isInEditMode) {

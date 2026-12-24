@@ -74,6 +74,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.local.PreferencesManager
+import com.example.data.local.UserPreferences
 import com.example.data.repository.CalculatorRepository
 import com.example.data.repository.RateRefreshResult
 import com.example.engine.CurrencyCatalog
@@ -105,8 +108,10 @@ class QuickToolActivity : ComponentActivity() {
         val route = intent?.getStringExtra("extra_destination") ?: "calc"
         val isSci = intent?.getBooleanExtra("extra_scientific", false) ?: false
 
+        val prefsManager = PreferencesManager(this)
         setContent {
-            DotCalcTheme(themeMode = ThemeMode.DARK) {
+            val prefs by prefsManager.preferences.collectAsStateWithLifecycle(initialValue = UserPreferences())
+            DotCalcTheme(themeMode = prefs.themeMode) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()

@@ -24,11 +24,11 @@
             android:background="@drawable/widget_btn_func"
             android:gravity="center"
             android:text="‹"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <!-- Center animated ViewFlipper carousel -->
+        <!-- Center animated ViewFlipper carousel (dynamic titles bound in QuickLaunchWidgetProvider) -->
         <ViewFlipper
             android:id="@+id/wquick_flipper"
             android:layout_width="0dp"
@@ -38,193 +38,165 @@
             android:inAnimation="@android:anim/slide_in_left"
             android:outAnimation="@android:anim/slide_out_right">
 
-            <!-- 0: Calculadora -->
+            <!-- Slot 0 -->
             <LinearLayout
-                android:id="@+id/wslide_calc"
+                android:id="@+id/wslide_0"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/widget_display_bg"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="12dp">
                 <TextView
+                    android:id="@+id/wslide_title_0"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.1"
+                    android:maxLines="1"
                     android:text="● CALCULADORA"
-                    android:textColor="@color/nt_white"
-                    android:textSize="13sp"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:text="Estándar y operaciones rápidas"
-                    android:textColor="@color/nt_muted"
-                    android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- 1: Divisas -->
+            <!-- Slot 1 -->
             <LinearLayout
-                android:id="@+id/wslide_div"
+                android:id="@+id/wslide_1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/widget_display_bg"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="12dp">
                 <TextView
+                    android:id="@+id/wslide_title_1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.1"
+                    android:maxLines="1"
                     android:text="● DIVISAS EN VIVO"
-                    android:textColor="@color/nt_white"
-                    android:textSize="13sp"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:text="Conversor automático de monedas"
-                    android:textColor="@color/nt_muted"
-                    android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- 3: Medidas -->
+            <!-- Slot 2 -->
             <LinearLayout
-                android:id="@+id/wslide_units"
+                android:id="@+id/wslide_2"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/widget_display_bg"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="12dp">
                 <TextView
+                    android:id="@+id/wslide_title_2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.1"
+                    android:maxLines="1"
                     android:text="● MEDIDAS SI / ENG"
-                    android:textColor="@color/nt_white"
-                    android:textSize="13sp"
+                    android:textColor="@color/widget_accent"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:text="Elige entre todas las unidades ▾"
-                    android:textColor="@color/nt_muted"
-                    android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- 4: Propinas -->
+            <!-- Slot 3 -->
             <LinearLayout
-                android:id="@+id/wslide_tip"
+                android:id="@+id/wslide_3"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/widget_display_bg"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="12dp">
                 <TextView
+                    android:id="@+id/wslide_title_3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.1"
+                    android:maxLines="1"
                     android:text="● PROPINAS"
-                    android:textColor="@color/nt_white"
-                    android:textSize="13sp"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:text="Divide la cuenta por persona"
-                    android:textColor="@color/nt_muted"
-                    android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- 5: Descuentos -->
+            <!-- Slot 4 -->
             <LinearLayout
-                android:id="@+id/wslide_desc"
+                android:id="@+id/wslide_4"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/widget_display_bg"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="12dp">
                 <TextView
+                    android:id="@+id/wslide_title_4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.1"
+                    android:maxLines="1"
                     android:text="● DESCUENTOS"
-                    android:textColor="@color/nt_white"
-                    android:textSize="13sp"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:text="Doble rebaja, ahorro e IVA"
-                    android:textColor="@color/nt_muted"
-                    android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- 6: Medias -->
+            <!-- Slot 5 -->
             <LinearLayout
-                android:id="@+id/wslide_stats"
+                android:id="@+id/wslide_5"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/widget_display_bg"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="12dp">
                 <TextView
+                    android:id="@+id/wslide_title_5"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.1"
+                    android:maxLines="1"
                     android:text="● MEDIAS / STATS"
-                    android:textColor="@color/nt_white"
-                    android:textSize="13sp"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:text="Media, mediana, moda y σ"
-                    android:textColor="@color/nt_muted"
-                    android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- 7: IMC -->
+            <!-- Slot 6 -->
             <LinearLayout
-                android:id="@+id/wslide_imc"
+                android:id="@+id/wslide_6"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/widget_display_bg"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="vertical"
                 android:paddingHorizontal="12dp">
                 <TextView
+                    android:id="@+id/wslide_title_6"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.1"
+                    android:maxLines="1"
                     android:text="● IMC / SALUD"
-                    android:textColor="@color/nt_white"
-                    android:textSize="13sp"
+                    android:textColor="@color/widget_text_primary"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:text="Índice de masa corporal OMS"
-                    android:textColor="@color/nt_muted"
-                    android:textSize="10sp" />
             </LinearLayout>
         </ViewFlipper>
 
@@ -236,7 +208,7 @@
             android:background="@drawable/widget_btn_red"
             android:gravity="center"
             android:text="›"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_on_accent"
             android:textSize="22sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -251,6 +223,6 @@
         android:letterSpacing="0.25"
         android:paddingTop="4dp"
         android:text="● ○ ○ ○ ○ ○ ○"
-        android:textColor="@color/nt_muted"
+        android:textColor="@color/widget_text_muted"
         android:textSize="9sp" />
 </LinearLayout>

@@ -28,7 +28,7 @@
             android:fontFamily="monospace"
             android:letterSpacing="0.08"
             android:text="USD → MXN"
-            android:textColor="@color/nt_muted"
+            android:textColor="@color/widget_text_muted"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -42,7 +42,7 @@
             android:paddingHorizontal="10dp"
             android:paddingVertical="4dp"
             android:text="⇄"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -55,7 +55,7 @@
             android:paddingHorizontal="10dp"
             android:paddingVertical="4dp"
             android:text="↻"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_on_accent"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -77,7 +77,7 @@
             android:fontFamily="monospace"
             android:singleLine="true"
             android:text="Toca ↻ para actualizar"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -87,7 +87,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="monospace"
             android:text="DIVISAS EN VIVO"
-            android:textColor="@color/nt_muted"
+            android:textColor="@color/widget_text_muted"
             android:textSize="10sp" />
     </LinearLayout>
 
@@ -107,7 +107,7 @@
             android:fontFamily="monospace"
             android:gravity="center"
             android:text="CALC"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_primary"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -121,7 +121,7 @@
             android:fontFamily="monospace"
             android:gravity="center"
             android:text="SCI"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_primary"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -135,7 +135,7 @@
             android:fontFamily="monospace"
             android:gravity="center"
             android:text="DIV"
-            android:textColor="@color/nt_black"
+            android:textColor="@color/widget_text_on_op"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -148,7 +148,7 @@
             android:fontFamily="monospace"
             android:gravity="center"
             android:text="IMC"
-            android:textColor="@color/nt_white"
+            android:textColor="@color/widget_text_primary"
             android:textSize="10sp"
             android:textStyle="bold" />
     </LinearLayout>

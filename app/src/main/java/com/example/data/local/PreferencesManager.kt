@@ -18,7 +18,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 data class UserPreferences(
     val dockSlot1: CalculatorTool? = CalculatorTool.DIVISAS,
     val dockSlot2: CalculatorTool? = null,
-    val themeMode: ThemeMode = ThemeMode.DARK,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val isDegree: Boolean = true,
     val currencyFrom: String = "USD",
     val currencyTo: String = "MXN",
@@ -54,7 +54,7 @@ class PreferencesManager(private val context: Context) {
         }
         val theme = prefs[Keys.THEME_MODE]?.let { name ->
             ThemeMode.entries.find { it.name == name }
-        } ?: ThemeMode.DARK
+        } ?: ThemeMode.SYSTEM
 
         UserPreferences(
             dockSlot1 = slot1,

@@ -11,4 +11,17 @@
     <color name="nt_muted">#FF9A9AA0</color>
     <color name="nt_red">#FFD71921</color>
     <color name="nt_red_pressed">#FFB5141B</color>
+
+    <!-- Semantic adaptive widget colors (Light Ceramic default for API 24-30) -->
+    <color name="widget_bg">#FFF3F3EE</color>
+    <color name="widget_display">#FFFFFFFF</color>
+    <color name="widget_key_num">#FFFFFFFF</color>
+    <color name="widget_key_func">#FFDCDCD4</color>
+    <color name="widget_key_op">#FF141417</color>
+    <color name="widget_border">#FFD0D0C6</color>
+    <color name="widget_text_primary">#FF0D0D0F</color>
+    <color name="widget_text_muted">#FF626269</color>
+    <color name="widget_text_on_op">#FFF6F6F3</color>
+    <color name="widget_accent">#FFD71921</color>
+    <color name="widget_text_on_accent">#FFFFFFFF</color>
 </resources>

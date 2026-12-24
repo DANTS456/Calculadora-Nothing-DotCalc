@@ -56,18 +56,17 @@ import com.example.widget.UnitConverterWidgetProvider
 
 private data class QuickSlidePreview(
     val title: String,
-    val subtitle: String,
     val isAccent: Boolean = false
 )
 
 private val quickSlides = listOf(
-    QuickSlidePreview("CALCULADORA", "Estándar y operaciones rápidas"),
-    QuickSlidePreview("DIVISAS EN VIVO", "Conversor automático de monedas"),
-    QuickSlidePreview("MEDIDAS SI / ENG", "Elige entre todas las unidades ▾", isAccent = true),
-    QuickSlidePreview("PROPINAS", "Divide la cuenta por persona"),
-    QuickSlidePreview("DESCUENTOS", "Escribe el % de descuento e IVA"),
-    QuickSlidePreview("MEDIAS / STATS", "Media, mediana, moda y σ"),
-    QuickSlidePreview("IMC / SALUD", "Índice de masa corporal OMS")
+    QuickSlidePreview("CALCULADORA"),
+    QuickSlidePreview("DIVISAS EN VIVO"),
+    QuickSlidePreview("MEDIDAS SI / ENG", isAccent = true),
+    QuickSlidePreview("PROPINAS"),
+    QuickSlidePreview("DESCUENTOS"),
+    QuickSlidePreview("MEDIAS / STATS"),
+    QuickSlidePreview("IMC / SALUD")
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -162,28 +161,21 @@ fun WidgetsSheet(
                                     .height(48.dp)
                             ) { page ->
                                 val item = quickSlides[page]
-                                Column(
+                                Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(48.dp)
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(Color(0xFF121215))
                                         .padding(horizontal = 12.dp),
-                                    verticalArrangement = Arrangement.Center
+                                    contentAlignment = Alignment.Center
                                 ) {
                                     Text(
                                         text = "● ${item.title}",
                                         fontFamily = MonoFontFamily,
-                                        fontSize = 12.sp,
+                                        fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = if (item.isAccent) MaterialTheme.nothing.signalRed else Color.White,
-                                        maxLines = 1
-                                    )
-                                    Text(
-                                        text = item.subtitle,
-                                        fontFamily = MonoFontFamily,
-                                        fontSize = 9.sp,
-                                        color = Color(0xFF9A9AA0),
                                         maxLines = 1
                                     )
                                 }
@@ -226,7 +218,7 @@ fun WidgetsSheet(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Desliza o pulsa ‹ › para elegir entre 7 herramientas; al tocar se abre una ventana flotante simplificada con selector completo de unidades.",
+                            text = "Desliza o pulsa ‹ › para elegir entre 7 opciones. Se adapta al tema de tu sistema; mantén pulsado el widget → Ajustes para arrastrar y reorganizar.",
                             fontSize = 12.sp,
                             color = MaterialTheme.nothing.mutedText
                         )
